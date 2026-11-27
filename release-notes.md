@@ -1,3 +1,33 @@
+# 1.2.1
+
+## 中文
+
+- 版本 **1.2.1**。功能与 1.2.0 相同，改用自动发布流程出包，附 `dsh-purge-1.2.1.zip`。
+- 修 `.github/workflows/release.yml`：job 的 `if` 原来写死 `github.repository == 'YuJunZhiXue/dsh-purge'`，
+  fork 上每次推送都被 skip，Release 从来不会自动生成。改为只在上游项目内跳过。
+- 去掉 `import './lib/index.js'` 自检：插件顶层有定时器残留，导入后 Node 进程不退出，CI 会挂到超时。
+  改用 `node --check` 遍历 `lib/` 与 `bin/` 共 50 个文件，只解析不执行。
+- `{{cwd}}` 判据改为只匹配生效的 `personaSuffix` 配置行。原来用裸 `grep`，会命中解释「为什么删掉它」的注释。
+- 新增 `sealedPendingSwap` 断言：三处 0.2.1 兼容修复任何一处丢失，Release 都不会发出去。
+- 加 `setup-node@v4`（Node 20）与 `workflow_dispatch`（支持手动触发）。
+
+## English
+
+- **1.2.1**. Same functionality as 1.2.0; published through the automated release
+  flow, now shipping a `dsh-purge-1.2.1.zip` asset.
+- Fixed `.github/workflows/release.yml`: the job guard was hardcoded to
+  `github.repository == 'YuJunZhiXue/dsh-purge'`, so every push on a fork was
+  skipped and no release was ever generated automatically. It now skips only
+  inside the upstream project.
+- Dropped the `import './lib/index.js'` smoke test. The plugin arms timers at
+  module scope, so the Node process never exits and CI would hang until the
+  runner timeout. `node --check` now parses all 50 files under `lib/` and `bin/`
+  without executing them.
+- The `{{cwd}}` guard now matches live `personaSuffix` lines only; a bare grep
+  also matched the comment explaining why the variable was removed.
+- Added a `sealedPendingSwap` assertion so a release cannot silently lose one of
+  the three 0.2.1 compatibility fixes.
+- Added `setup-node@v4` (Node 20) and `workflow_dispatch`.
 # 1.2.0
 
 ## 中文
