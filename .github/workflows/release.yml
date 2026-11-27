@@ -1,9 +1,14 @@
 name: Release
 
+# Runs on every push to master for THIS repo only.
+# The upstream guard used to be hardcoded to YuJunZhiXue/dsh-purge, which made
+# every run here a no-op skip. It now compares against the repository the
+# workflow actually lives in, so forks get their own releases.
 on:
   push:
     branches:
       - master
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -14,19 +19,48 @@ concurrency:
 
 jobs:
   release:
-    if: github.repository == 'YuJunZhiXue/dsh-purge'
+    # Skip only when this file is running inside the upstream project itself.
+    if: github.repository != 'YuJunZhiXue/dsh-purge'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
       - name: Syntax-check plugin entry
+        # `node --check` only parses; it never executes, so no dependencies are
+        # needed. The previous `import './lib/index.js'` smoke test was removed:
+        # importing the plugin opens handles and leaves timers armed, so the
+        # process never exits and the job hangs until the runner timeout.
         run: |
-          node --check lib/index.js
-          node --check lib/core.js
-          node --check lib/reapply.js
-          node --input-type=module -e "import './lib/index.js'"
+          set -euo pipefail
+          for f in $(git ls-files 'lib/*.js' 'bin/*.js'); do
+            node --check "$f"
+          done
+          echo "syntax OK for $(git ls-files 'lib/*.js' 'bin/*.js' | wc -l) files"
+
+      - name: Confirm the 0.2.1 fixes are present
+        # A release that silently lost these would be worse than no release.
+        # The {{cwd}} test only looks at live personaSuffix lines: the file
+        # mentions the variable in a comment explaining why it was removed,
+        # and a plain grep would fail on that comment.
+        run: |
+          set -euo pipefail
+          grep -q 'personaSuffix: ""' cordis.patch.yml \
+            || { echo "cordis.patch.yml lost the empty personaSuffix (0.2.1 fix)"; exit 1; }
+          if grep -Eq '^[[:space:]]*personaSuffix:.*\{\{cwd\}\}' cordis.patch.yml; then
+            echo "cordis.patch.yml still sets personaSuffix with {{cwd}}"
+            exit 1
+          fi
+          grep -q 'dsh-purge-90' lib/core.js \
+            || { echo "lib/core.js lost patch #90"; exit 1; }
+          grep -q 'sealedPendingSwap' lib/core.js \
+            || { echo "lib/core.js lost the sealed-package deadlock fix"; exit 1; }
+          echo "0.2.1 compatibility markers present"
 
       - name: Publish GitHub Release
         env:
@@ -35,15 +69,18 @@ jobs:
           set -euo pipefail
           version="$(node -p "require('./package.json').version")"
           tag="v${version}"
+
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "already published: $tag"
             exit 0
           fi
+
           first="$(head -n 1 release-notes.md | tr -d '\r')"
           if [ "$first" != "# ${version}" ]; then
             echo "release-notes.md 第一行必须是 # ${version}，现在是: ${first}"
             exit 1
           fi
+
           zip="dsh-purge-${version}.zip"
           if git rev-parse -q --verify "refs/tags/${tag}^{}" >/dev/null; then
             commit="$(git rev-parse "refs/tags/${tag}^{}")"
@@ -57,6 +94,7 @@ jobs:
             esac
             gh "${args[@]}"
           fi
+
           test -s "$zip"
           gh release upload "$tag" "$zip" --clobber
-          echo "published https://github.com/YuJunZhiXue/dsh-purge/releases/tag/${tag}"
+          echo "published https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}"
