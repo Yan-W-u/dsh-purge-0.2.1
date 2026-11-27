@@ -67,7 +67,7 @@ README 的版本徽章与仓库链接指向本仓库；署名段落仍指回原�
 ## 四、自行校验 / Verify
 
 ```bash
-git clone https://github.com/Yan-W-u/dsh-purge.git
+git clone https://github.com/Yan-W-u/dsh-purge-0.2.1.git
 cd dsh-purge
 
 # 1. 本仓库相对上游 v1.1.71 的改动（应只有第二节表格里那几个文件）

@@ -55,11 +55,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Yan-W-u/dsh-purge.git"
+    "url": "git+https://github.com/Yan-W-u/dsh-purge-0.2.1.git"
   },
-  "homepage": "https://github.com/Yan-W-u/dsh-purge#readme",
+  "homepage": "https://github.com/Yan-W-u/dsh-purge-0.2.1#readme",
   "bugs": {
-    "url": "https://github.com/Yan-W-u/dsh-purge/issues"
+    "url": "https://github.com/Yan-W-u/dsh-purge-0.2.1/issues"
   },
   "dsh": {
     "bundle": {
@@ -77,9 +77,9 @@
     },
     "install": {
       "preferred": "tarball",
-      "tarball": "https://github.com/Yan-W-u/dsh-purge/archive/refs/heads/master.tar.gz",
-      "zip": "https://github.com/Yan-W-u/dsh-purge/archive/refs/heads/master.zip",
-      "git": "https://github.com/Yan-W-u/dsh-purge.git"
+      "tarball": "https://github.com/Yan-W-u/dsh-purge-0.2.1/archive/refs/heads/master.tar.gz",
+      "zip": "https://github.com/Yan-W-u/dsh-purge-0.2.1/archive/refs/heads/master.zip",
+      "git": "https://github.com/Yan-W-u/dsh-purge-0.2.1.git"
     }
   },
   "publishConfig": {

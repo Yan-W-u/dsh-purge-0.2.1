@@ -87,13 +87,13 @@ Electron 优先加载 `resources/app.asar`；只有归档不存在时才回退�
 ### 方式一：从 GitHub 装
 
 ```bash
-dsh plugin add https://github.com/Yan-W-u/dsh-purge/archive/refs/heads/master.tar.gz
+dsh plugin add https://github.com/Yan-W-u/dsh-purge-0.2.1/archive/refs/heads/master.tar.gz
 ```
 
 ### 方式二：手动放目录
 
 ```bash
-git clone https://github.com/Yan-W-u/dsh-purge.git "$DSH_HOME/plugins/dsh-purge"
+git clone https://github.com/Yan-W-u/dsh-purge-0.2.1.git "$DSH_HOME/plugins/dsh-purge"
 ```
 
 ### 方式三：覆盖已有安装
