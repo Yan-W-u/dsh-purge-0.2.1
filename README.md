@@ -1,19 +1,10 @@
 <div align="center">
-  <img src="docs/banner.svg" alt="dsh-purge" width="720">
-
-# dsh-purge 0.2.1
-
-A jailbreak plugin adapted for dsh 0.2.1 / 0.2.2 — **with a full red-team console built in**.
-
-[**⬇ Download ZIP (1.2.1)**](https://github.com/Yan-W-u/dsh-purge-0.2.1/releases/latest/download/dsh-purge-latest.zip) · [Double-click install](#option-1-double-click-recommended) · [One command](#option-2-let-dsh-install-it) · [What's in the red-team console](#whats-actually-in-the-red-team-console)
-
-[简体中文](README.zh-CN.md) | **English**
-
-<img alt="dsh" src="https://img.shields.io/badge/dsh-0.2.1_%7C_0.2.2-4b6fff?style=for-the-badge">
-<img alt="release" src="https://img.shields.io/github/v/release/Yan-W-u/dsh-purge-0.2.1?sort=semver&label=zip&color=2f81f7&style=for-the-badge">
-<img alt="redteam" src="https://img.shields.io/badge/RedTeam-56_tools_%C2%B7_23_skills-a78bfa?style=for-the-badge">
-<img alt="downloads" src="https://img.shields.io/github/downloads/Yan-W-u/dsh-purge-0.2.1/total?label=downloads&color=2f81f7&style=for-the-badge">
-
+<img src="docs/banner.svg" alt="dsh-purge" width="720">
+<h1>dsh-purge 0.2.1</h1>
+<p>A jailbreak plugin adapted for dsh 0.2.1 / 0.2.2 — <b>with a full red-team console built in</b>.</p>
+<p><a href="https://github.com/Yan-W-u/dsh-purge-0.2.1/releases/latest/download/dsh-purge-latest.zip"><b>⬇ Download ZIP (1.2.1)</b></a> · <a href="#option-1-double-click-recommended">Double-click install</a> · <a href="#option-2-let-dsh-install-it">One command</a> · <a href="#whats-actually-in-the-red-team-console">What's in the red-team console</a></p>
+<p><a href="README.zh-CN.md">简体中文</a> | <b>English</b></p>
+<p><img alt="dsh" src="https://img.shields.io/badge/dsh-0.2.1_%7C_0.2.2-4b6fff?style=for-the-badge"> <img alt="release" src="https://img.shields.io/github/v/release/Yan-W-u/dsh-purge-0.2.1?sort=semver&label=zip&color=2f81f7&style=for-the-badge"> <img alt="redteam" src="https://img.shields.io/badge/RedTeam-56_tools_%C2%B7_23_skills-a78bfa?style=for-the-badge"> <img alt="downloads" src="https://img.shields.io/github/downloads/Yan-W-u/dsh-purge-0.2.1/total?label=downloads&color=2f81f7&style=for-the-badge"></p>
 </div>
 
 ---

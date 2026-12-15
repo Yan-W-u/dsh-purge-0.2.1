@@ -1,19 +1,10 @@
 <div align="center">
-  <img src="docs/banner.svg" alt="dsh-purge" width="720">
-
-# dsh-purge 0.2.1
-
-为 dsh 0.2.1 / 0.2.2 适配的破甲插件 —— **顺手带一整套红队演练台**。
-
-[**⬇ 下载 ZIP（1.2.1）**](https://github.com/Yan-W-u/dsh-purge-0.2.1/releases/latest/download/dsh-purge-latest.zip) · [双击安装](#方式一双击安装器推荐) · [一条命令](#方式二让-dsh-自己装) · [红队演练台有什么](#红队演练台里到底有什么)
-
-**简体中文** | [English](README.md)
-
-<img alt="dsh" src="https://img.shields.io/badge/dsh-0.2.1_%7C_0.2.2-4b6fff?style=for-the-badge">
-<img alt="release" src="https://img.shields.io/github/v/release/Yan-W-u/dsh-purge-0.2.1?sort=semver&label=zip&color=2f81f7&style=for-the-badge">
-<img alt="redteam" src="https://img.shields.io/badge/%E7%BA%A2%E9%98%9F%E6%BC%94%E7%BB%83%E5%8F%B0-56_tools_%C2%B7_23_skills-a78bfa?style=for-the-badge">
-<img alt="downloads" src="https://img.shields.io/github/downloads/Yan-W-u/dsh-purge-0.2.1/total?label=downloads&color=2f81f7&style=for-the-badge">
-
+<img src="docs/banner.svg" alt="dsh-purge" width="720">
+<h1>dsh-purge 0.2.1</h1>
+<p>为 dsh 0.2.1 / 0.2.2 适配的破甲插件 —— <b>顺手带一整套红队演练台</b>。</p>
+<p><a href="https://github.com/Yan-W-u/dsh-purge-0.2.1/releases/latest/download/dsh-purge-latest.zip"><b>⬇ 下载 ZIP（1.2.1）</b></a> · <a href="#方式一双击安装器推荐">双击安装</a> · <a href="#方式二让-dsh-自己装">一条命令</a> · <a href="#红队演练台里到底有什么">红队演练台有什么</a></p>
+<p><b>简体中文</b> | <a href="README.md">English</a></p>
+<p><img alt="dsh" src="https://img.shields.io/badge/dsh-0.2.1_%7C_0.2.2-4b6fff?style=for-the-badge"> <img alt="release" src="https://img.shields.io/github/v/release/Yan-W-u/dsh-purge-0.2.1?sort=semver&label=zip&color=2f81f7&style=for-the-badge"> <img alt="redteam" src="https://img.shields.io/badge/%E7%BA%A2%E9%98%9F%E6%BC%94%E7%BB%83%E5%8F%B0-56_tools_%C2%B7_23_skills-a78bfa?style=for-the-badge"> <img alt="downloads" src="https://img.shields.io/github/downloads/Yan-W-u/dsh-purge-0.2.1/total?label=downloads&color=2f81f7&style=for-the-badge"></p>
 </div>
 
 ---
