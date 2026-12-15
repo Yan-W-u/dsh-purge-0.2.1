@@ -96,5 +96,12 @@ jobs:
           fi
 
           test -s "$zip"
-          gh release upload "$tag" "$zip" --clobber
+          # Two assets: the versioned archive (what the release notes name) and
+          # an evergreen alias under the *next* tag, so
+          #   /releases/download/<tag>/dsh-purge-latest.zip
+          # keeps working without editing the README on every bump. The alias is
+          # attached to the tag being published, so readers must reach it via the
+          # latest release URL, not a hardcoded tag.
+          cp "$zip" dsh-purge-latest.zip
+          gh release upload "$tag" "$zip" dsh-purge-latest.zip --clobber
           echo "published https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}"
