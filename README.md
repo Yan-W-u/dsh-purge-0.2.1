@@ -197,7 +197,7 @@ Now, if the loose tree really carries the markers, the restart proceeds so the s
 | Unknown prompt variable | whole turn crashes | renders literally, continues |
 | Apply button | dead loop, always fails | completes |
 | Target dsh | 0.2.0-rc.2 | 0.2.1-rc.3 |
-| Red-team console | 56 tools / 22 skills | 56 tools / 23 skills |
+| Red-team console | 56 tools / 23 skills | unchanged |
 
 ---
 
@@ -266,10 +266,9 @@ dsh-purge --revert
 | `lib/core.js` | new patch #90 `PROMPT_VAR_UNKNOWN_NO_THROW` |
 | `lib/core.js` | `ensureHostClean()` sealed-package deadlock fix |
 | `package.json` | version 1.1.71 → 1.2.1, `dshTarget` → 0.2.1-rc.3 |
-| `skills/redteam/unauth-exploit.md` | added, unauth exploitation |
 | `install-dsh-purge.cmd` / `.ps1` | added, one-click installer |
 
-Patch total 82 → 83. Everything else matches upstream v1.1.71.
+Patch total 82 → 83. The red-team console (`lib/redteam`, 17 files, 56 tools, 23 skills) is carried over from upstream v1.1.71 unchanged — nothing added, nothing removed. Everything else matches upstream.
 
 ---
 

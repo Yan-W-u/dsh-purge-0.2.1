@@ -192,7 +192,7 @@ registered variables: provider, model
 | 未知提示词变量 | 整轮崩溃 | 按字面量显示，继续 |
 | 点「应用」 | 死循环，永远失败 | 正常完成 |
 | 目标 dsh 版本 | 0.2.0-rc.2 | 0.2.1-rc.3 |
-| 红队演练台 | 56 工具 / 22 技能 | 56 工具 / 23 技能 |
+| 红队演练台 | 56 工具 / 23 技能 | 同左，原样保留 |
 
 ---
 
@@ -259,10 +259,9 @@ dsh-purge --revert
 | `lib/core.js` | 新增补丁 #90 `PROMPT_VAR_UNKNOWN_NO_THROW` |
 | `lib/core.js` | `ensureHostClean()` 修密封包死锁 |
 | `package.json` | 版本 1.1.71 → 1.2.1，`dshTarget` → 0.2.1-rc.3 |
-| `skills/redteam/unauth-exploit.md` | 新增，未授权利用 |
 | `install-dsh-purge.cmd` / `.ps1` | 新增，一键安装 |
 
-补丁总数 82 → 83。其余文件与上游 v1.1.71 一致。
+补丁总数 82 → 83。红队演练台（`lib/redteam` 17 个文件、56 个工具、23 个技能）是从上游 v1.1.71 原样带过来的，本仓库没有增删任何一个。其余文件与上游一致。
 
 ---
 
