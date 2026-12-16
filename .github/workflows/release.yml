@@ -29,7 +29,10 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # 插件用 node:sqlite（DatabaseSync），而 FTS5 是编译期选项：
+          # Node 22.14 的 node:sqlite 没有 FTS5，22.23 才有。这里原来写 20，
+          # node:sqlite 根本不存在，语法检查一过就等到运行时炸。
+          node-version: 24
 
       - name: Syntax-check plugin entry
         # `node --check` only parses; it never executes, so no dependencies are

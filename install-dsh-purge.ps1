@@ -125,7 +125,7 @@ if ($procs.Count -gt 0) {
 Step 4 "Install plugin files"
 
 $target = Join-Path (Join-Path $DshHome 'plugins') 'dsh-purge'
-$copyNames = @('lib', 'bin', 'presets', 'skills', 'docs', 'scripts', 'client.js', 'cordis.patch.yml', 'package.json', 'README.md', 'README.zh-CN.md', 'LICENSE', 'screenshots.json')
+$copyNames = @('lib', 'bin', 'presets', 'skills', 'docs', 'scripts', 'client.js', 'cordis.patch.yml', 'package.json', 'README.md', 'README.zh-CN.md', 'COMPAT-0.2.1.md', 'MIRROR-NOTICE.md', 'release-notes.md', 'LICENSE', 'screenshots.json')
 
 if ($PluginRoot -eq $target) {
   Note "already running from the install location; skip copy"

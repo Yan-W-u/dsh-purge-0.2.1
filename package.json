@@ -31,6 +31,9 @@
     "screenshots.json",
     "README.md",
     "README.zh-CN.md",
+    "COMPAT-0.2.1.md",
+    "MIRROR-NOTICE.md",
+    "release-notes.md",
     "LICENSE"
   ],
   "scripts": {
@@ -89,7 +92,7 @@
     "@deepseek-ai/cordis": "^4.0.1"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.23"
   },
   "dshTarget": "0.2.1-rc.3"
 }
