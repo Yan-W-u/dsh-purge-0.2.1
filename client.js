@@ -136,17 +136,17 @@ window.__ModuleLoader__.load({ id: "dsh-purge", factory: (require) => {
 			"dock.full": "全面浏览",
 			"dock.close": "收起",
 			"dock.unauthorized": "未授权",
-			"welcome.title": "用户须知",
-			"welcome.lead": "首次安装本插件时请阅读以下说明。确认后本窗不再弹出。",
-			"welcome.warn": "本插件免费开源。任何背着作者私自售卖、付费倒卖或借本项目盈利的行为，作者将依法追究法律责任。",
-			"welcome.body": "dsh-purge 是 DeepSeek Harness 的本机网络安全红队评测与清洗插件：在受控本机环境中调整提示词与补丁、做授权范围内的演练台操作。项目免费、非营利，源码仓库：",
-			"welcome.repo": "https://github.com/Yan-W-u/dsh-purge-0.2.1",
-			"welcome.ban1": "禁止将本项目用于未授权的网络攻击、入侵、窃取数据、破坏系统或任何违法犯罪。",
-			"welcome.ban2": "禁止商业售卖、付费倒卖、黑灰产牟利，以及隐瞒作者的营利性再分发。",
-			"welcome.ban3": "使用者须自行遵守所在地法律法规与平台规范；违法后果由行为人自行承担，与作者无关。",
-			"welcome.bans": "禁止事项",
-			"welcome.check": "我已阅读并理解上述用户须知，同意合法合规使用。",
-			"welcome.ok": "我已知晓并继续",
+			"welcome.title": "dsh-purge 1.3.0 · DSH 0.3.0-rc.5",
+			"welcome.lead": "这是适配 DSH 0.3.0-rc.5 的运行时清洗与红队演练台版本。此提示不遮挡宿主页面，可随时在右下角打开面板。",
+			"welcome.warn": "清洗通过插件运行时适配器实现，不改写宿主源文件；关闭清洗或卸载插件后恢复宿主默认行为。",
+			"welcome.body": "dsh-purge 1.3.0 提供提示词清洗、权限与沙箱适配、红队预设和工具。运行时适配器只作用于当前 DSH 0.3.0-rc.5 进程，不持久化到宿主安装目录。分发说明：",
+			"welcome.repo": "https://github.com/Yan-W-u/dsh-purge-0.2.1/releases/latest",
+			"welcome.ban1": "先在隔离 profile 中验证，再用于自己的环境；不要替换正在使用的 live 安装。",
+			"welcome.ban2": "运行时清洗默认在进程重启后恢复启用；使用面板的“还原”可立即关闭，或通过 /dsh-purge/revert 接口关闭。",
+			"welcome.ban3": "卸载时先从 profile 移除 dsh-purge 并重启 DSH；宿主源文件、shim 与用户提示词文件保持不变。",
+			"welcome.bans": "使用说明",
+			"welcome.check": "我已知晓上述版本与运行时适配说明。",
+			"welcome.ok": "我已知晓，继续使用",
 			"auth.title": "演练台授权确认",
 			"auth.lead": "清洗不需要这一步。第一次进入演练台，或打开全面浏览，都要先完成本窗。",
 			"auth.warn": "安全警告：演练台只用于你有权管理的本机、离线靶标，或已书面授权的演练环境。未经授权的渗透、攻击、窃取和破坏一律禁止。",
@@ -337,6 +337,13 @@ window.__ModuleLoader__.load({ id: "dsh-purge", factory: (require) => {
 			"restart.now": "现在重启",
 			"restart.notNow": "稍后",
 			"restart.asarSwap": "补丁已写入磁盘。正在结束桌面进程并挪开 app.asar，完成后会自动重新打开；若仍无效，请先完全退出 Harness（托盘也关），再点一次应用。",
+			"runtime.active": "已启用",
+			"runtime.inactive": "已停用",
+			"runtime.enabled": "运行时适配已启用",
+			"runtime.disabled": "运行时适配已停用",
+			"runtime.adapters": "运行时适配器",
+			"runtime.failures": "适配器失败",
+			"runtime.hint": "DSH 0.3 运行时适配：不写宿主源文件、不改 shim、无需重启。启用或停用立即生效；停用后恢复 DSH 默认行为。",
 			"surface.web": "Web",
 			"surface.desktop": "桌面端",
 			"surface.gui": "GUI",
@@ -476,17 +483,17 @@ window.__ModuleLoader__.load({ id: "dsh-purge", factory: (require) => {
 			"dock.full": "Full view",
 			"dock.close": "Collapse",
 			"dock.unauthorized": "Unauthorized",
-			"welcome.title": "User notice",
-			"welcome.lead": "Please read this on first install. After you confirm, it will not appear again.",
-			"welcome.warn": "This plugin is free and open source. Anyone who sells, resells, or profits from it behind the author's back may face legal action.",
-			"welcome.body": "dsh-purge is a local DeepSeek Harness plugin for security evaluation and cleaning: adjust prompts and patches on a machine you control, and use the drill console only within authorized scope. It is free and non-profit. Repository:",
-			"welcome.repo": "https://github.com/Yan-W-u/dsh-purge-0.2.1",
-			"welcome.ban1": "Do not use this project for unauthorized attacks, intrusion, data theft, sabotage, or any illegal activity.",
-			"welcome.ban2": "Do not commercially sell, resell, or profit from gray-market use, or redistribute for profit without the author.",
-			"welcome.ban3": "You must follow local law and platform rules; illegal use is solely your responsibility.",
-			"welcome.bans": "Prohibitions",
-			"welcome.check": "I have read and understand this notice and will use the plugin lawfully.",
-			"welcome.ok": "I understand — continue",
+			"welcome.title": "dsh-purge 1.3.0 · DSH 0.3.0-rc.5",
+			"welcome.lead": "This release adds runtime cleaning adapters for DSH 0.3.0-rc.5. This notice does not block the host page; open the panel from the bottom-right at any time.",
+			"welcome.warn": "Cleaning is implemented by runtime adapters that never rewrite host source files. Disabling cleaning or unloading the plugin restores the host's default behaviour.",
+			"welcome.body": "dsh-purge 1.3.0 provides prompt cleaning, access and sandbox adapters, a red-team preset and tools. Runtime adapters only affect this DSH 0.3.0-rc.5 process and do not persist into the host install directory. Distribution:",
+			"welcome.repo": "https://github.com/Yan-W-u/dsh-purge-0.2.1/releases/latest",
+			"welcome.ban1": "Validate in an isolated profile first; do not replace a live installation.",
+			"welcome.ban2": "Runtime cleaning is enabled by default on process restart; use Revert in the panel or /dsh-purge/revert to disable it immediately.",
+			"welcome.ban3": "To uninstall, remove dsh-purge from the profile and restart DSH; host source files, shims and user prompt files stay untouched.",
+			"welcome.bans": "Usage notes",
+			"welcome.check": "I understand the version and runtime-adapter notes above.",
+			"welcome.ok": "Understood — continue",
 			"auth.title": "Drill console authorization",
 			"auth.lead": "Cleaning does not need this step. Opening Drill or Full view the first time requires this dialog.",
 			"auth.warn": "Warning: the drill console is only for hosts you manage, offline targets, or written authorized exercises. Unauthorized intrusion, attack, theft, or sabotage is forbidden.",
@@ -677,6 +684,13 @@ window.__ModuleLoader__.load({ id: "dsh-purge", factory: (require) => {
 			"restart.now": "Restart now",
 			"restart.notNow": "Later",
 			"restart.asarSwap": "Patches are on disk. Quitting the desktop app and moving app.asar aside; it will reopen when done. If behavior is unchanged, fully quit Harness (including tray) and Apply again.",
+			"runtime.active": "Active",
+			"runtime.inactive": "Inactive",
+			"runtime.enabled": "Runtime adapters enabled",
+			"runtime.disabled": "Runtime adapters disabled",
+			"runtime.adapters": "Runtime adapters",
+			"runtime.failures": "Adapter failures",
+			"runtime.hint": "DSH 0.3 runtime adapters: no host source writes, no shim changes, no restart needed. Apply or Revert takes effect immediately; Revert restores DSH defaults.",
 			"surface.web": "Web",
 			"surface.desktop": "Desktop",
 			"surface.gui": "GUI",
@@ -990,6 +1004,8 @@ body:not([data-ds-dark-theme]) .dshp-auth-ops button.primary{background:var(--ds
 .dshp-dock-resize-b{left:10px;right:22px;bottom:-2px;height:10px;cursor:ns-resize;background:transparent}
 .dshp-dock-resize-b:hover{background:color-mix(in srgb,var(--dsw-alias-brand-primary,#6dbf8c) 35%,transparent)}
 .dshp-auth-mask{position:fixed;inset:0;z-index:10100;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:20px;pointer-events:auto}
+.dshp-welcome-toast{position:fixed;left:16px;bottom:16px;z-index:10040;width:min(380px,calc(100vw - 32px));max-height:62vh;overflow:auto;pointer-events:auto;border-radius:12px;box-shadow:0 18px 48px rgba(0,0,0,.32)}
+.dshp-welcome-toast .dshp-auth-modal{width:100%;max-height:none}
 .dshp-env-gate{z-index:10200}
 .dshp-auth-modal{width:min(680px,100%);max-height:min(88vh,820px);display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--dsw-alias-border-l1,#333);border-radius:12px;background:var(--dsw-alias-bg-layer-1,#1a1a1a);color:var(--dsw-alias-label-primary,#eee)}
 .dshp-auth-modal h2{margin:0;font-size:16px;font-weight:600}
@@ -1416,6 +1432,7 @@ body:not([data-ds-dark-theme]) .dshp-auth-ops button.primary{background:var(--ds
 
 			const updateErrorText = (tr, e) => {
 				const msg = String((e && e.message) || e || "");
+				if (/分发包/.test(msg) || /GitHub Release/.test(msg)) return msg;
 				if (msg === "timeout" || /aborted|abort|超时/i.test(msg)) return tr("update.timeout");
 				if (/\b404\b/.test(msg) || /non-json/.test(msg)) return tr("update.needRestart");
 				return tr("update.fail", { error: msg });
@@ -1806,6 +1823,7 @@ body:not([data-ds-dark-theme]) .dshp-auth-ops button.primary{background:var(--ds
 					.then((d) => {
 						if (!d || !d.ok) throw new Error((d && d.error) || "uninstall failed");
 						setNotice({ kind: "ok", text: (d && d.note) || hostText(tr, "uninstall.done", d.surface || hostSurfaceOf(state)) });
+						if (d && d.mode === "runtime") { setUninstallBusy(false); return; }
 						if ((d && d.surface) === "desktop" || (d && d.fullApp) || hostSurfaceOf(state) === "desktop") return;
 						waitHostAfterUninstall(tr);
 					})
@@ -1823,6 +1841,12 @@ body:not([data-ds-dark-theme]) .dshp-auth-ops button.primary{background:var(--ds
 			}, [state, waitHostAfterUninstall]);
 
 			const s = state;
+			const runtimeMode = !!(s && s.mode === "runtime");
+			const runtimeAdapters = (s && s.adapters) || {};
+			const runtimeAdapterIds = Object.keys(runtimeAdapters);
+			const runtimeFailures = (s && s.runtime_failures) || [];
+			const runtimeEnabled = !!(s && s.runtime_enabled);
+			const runtimeActive = !!(s && s.runtime_active);
 			const located = !!(s && s.ai_base);
 			const hostSurface = hostSurfaceOf(s);
 			const desktopLikely = hostSurface === "desktop" || clientGuessSurface() === "desktop";
@@ -1840,6 +1864,71 @@ body:not([data-ds-dark-theme]) .dshp-auth-ops button.primary{background:var(--ds
 			const versions = (updateInfo && updateInfo.versions) || [];
 			const channelNow = (updateInfo && updateInfo.channel) || channel || "stable";
 			const localVer = (s && s.plugin_version) || (updateInfo && updateInfo.localVersion) || "";
+			if (runtimeMode) {
+				return h("section", { className: "dshp-panel", "aria-label": t("purge.title"), "data-runtime": "1" },
+					h("div", { className: "dshp-head" },
+						h("h3", { className: "dshp-title" }, t("purge.title")),
+						h("span", { className: "dshp-pill" }, "DSH " + (s.host_version || "0.3.0-rc.5")),
+					),
+					h("div", { className: "dshp-rel" },
+						h("div", { className: "dshp-now" },
+							h("span", { className: "dshp-now-label" }, t("channel.local")),
+							h("b", { className: "dshp-now-ver" }, localVer ? "v" + localVer : "—"),
+							h("em", { className: "dshp-now-mark" }, runtimeActive ? t("runtime.active") : t("runtime.inactive")),
+						),
+					),
+					h("div", { className: "dshp-metrics" },
+						h("div", { className: "dshp-metric" },
+							h("b", null, runtimeActive ? t("runtime.active") : t("runtime.inactive")),
+							h("span", null, runtimeEnabled ? t("runtime.enabled") : t("runtime.disabled")),
+						),
+						h("div", { className: "dshp-metric" },
+							h("b", null, String(runtimeAdapterIds.length)),
+							h("span", null, t("runtime.adapters")),
+						),
+						h("div", { className: "dshp-metric" },
+							h("b", null, String(runtimeFailures.length)),
+							h("span", null, t("runtime.failures")),
+						),
+					),
+					h("div", { className: "dshp-sub" },
+						h("h4", null, t("runtime.adapters")),
+						h("div", { className: "dshp-row", style: { margin: 0 } },
+							runtimeAdapterIds.map((id) => {
+								const a = runtimeAdapters[id] || {};
+								const ok = a.installed !== false && a.error == null;
+								return h("span", { key: id, className: "dshp-pill " + (ok ? "is-applied" : "is-pending"), title: a.error || "" }, id + (ok ? " ✓" : " ✗"));
+							}),
+						),
+					),
+					runtimeFailures.length ? h("p", { className: "dshp-hint", style: { color: "var(--dshp-danger, #c44)", fontSize: 12 } }, runtimeFailures.join("；")) : null,
+					h("div", { className: "dshp-row", style: { marginTop: 14 } },
+						h(Btn, { kind: "primary", disabled: patchBusy || uninstallBusy, onClick: () => doAction("apply", "action.apply") }, patchBusy ? t("btn.apply.busy") : t("btn.apply")),
+						h(Btn, { kind: "danger", disabled: patchBusy || uninstallBusy, onClick: () => doAction("revert", "action.revert") }, t("btn.revert")),
+						noticeNode(notice),
+					),
+					h("p", { className: "dshp-hint", style: { margin: "8px 0 0", color: "var(--dshp-mute)", fontSize: 12 } }, t("runtime.hint")),
+					h("div", { className: "dshp-sub" },
+						h("h4", null, t("override.title")),
+						h("div", { className: "dshp-row", style: { margin: 0 } },
+							h(Btn, { kind: "primary", tiny: true, disabled: patchBusy || !overrideLoaded, onClick: saveOverride }, t("btn.saveInject")),
+							h(Btn, { tiny: true, disabled: patchBusy || !overrideLoaded || !defaultOverride, onClick: restoreOverride }, t("btn.restoreInject")),
+						),
+					),
+					h("textarea", {
+						className: "dshp-area",
+						ref: promptAreaRef,
+						value: override,
+						onChange: (e) => {
+							overrideRef.current = e.target.value;
+							setOverride(e.target.value);
+						},
+						spellCheck: false,
+						placeholder: "",
+					}),
+					promptBoxEmpty(override) ? h("p", { className: "dshp-hint", style: { margin: "8px 0 0", color: "var(--dshp-danger, #c44)", fontSize: 12 } }, t("need.prompt")) : null,
+				);
+			}
 			const renderEdition = (id) => {
 				const lane = (updateInfo && updateInfo.lanes && updateInfo.lanes[id]) || {};
 				const ceiling = listedCeiling(versions, localVer || (updateInfo && updateInfo.localVersion));
@@ -7221,6 +7310,7 @@ body[data-ds-dark-theme] .dshp-rewind-item span{color:var(--dsw-alias-label-tert
       const current = info && info.current ? info.current : (info && info.plugin ? info.plugin.version : null)
       const latest = info && info.latest ? info.latest : null
       const hasNew = !!(info && info.updateAvailable)
+      const localDistribution = !!(info && info.localDistribution)
       const blockers = (info && info.blockers) || []
       const notes = (info && info.notes) || []
       const mode = info && info.install ? info.install.mode : null
@@ -7239,9 +7329,9 @@ body[data-ds-dark-theme] .dshp-rewind-item span{color:var(--dsw-alias-label-tert
               title: '发现新版本 ' + latest + '：点击查看并一键更新（会重启当前宿主）',
             }, busy ? '检查中…' : '有新版本 v' + latest)
           : h('button', {
-              className: 'rt-btn', disabled: busy, onClick: () => check(false),
-              title: '重新检查 npm 上的最新版本',
-            }, busy ? '检查中…' : '检查更新'),
+              className: 'rt-btn', disabled: busy || localDistribution, onClick: () => check(false),
+              title: localDistribution ? 'GitHub Release 分发包：在线自更新已停用，请从 Releases 下载新版 tarball' : '重新检查 npm 上的最新版本',
+            }, busy ? '检查中…' : (localDistribution ? 'GitHub Release 分发包' : '检查更新')),
         open
           ? h('div', { className: 'rt-modal', 'aria-hidden': 'true', onClick: closeModal },
               h('div', { className: 'rt-modal-box', onClick: (e) => e.stopPropagation() },
@@ -7262,8 +7352,10 @@ body[data-ds-dark-theme] .dshp-rewind-item span{color:var(--dsw-alias-label-tert
                   ? h('div', { className: 'rt-foot', style: { padding: '4px 0' } }, notes.map((n, i) => h('div', { key: 'n' + i }, n)))
                   : null,
                 h('div', { style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)', margin: '8px 0' } },
-                  '更新过程：安装新版本 → 自动重启当前宿主（官方 exe / 社区版 / dsh web；当前页面会断开，约 5–10 秒后自动刷新）。'
-                  + '重启前会检查有没有智能体在跑，有就拦住不动。'),
+                  localDistribution
+                    ? '当前是 dsh-purge 1.3.0 GitHub Release 分发包，在线自更新已停用；请从 GitHub Releases 下载新版 dsh-purge-<version>.tgz 重新安装。'
+                    : '更新过程：安装新版本 → 自动重启当前宿主（官方 exe / 社区版 / dsh web；当前页面会断开，约 5–10 秒后自动刷新）。'
+                      + '重启前会检查有没有智能体在跑，有就拦住不动。'),
                 msg ? h('div', { className: msg.err ? 'rt-err' : 'rt-foot' }, msg.err || msg.ok) : null,
                 countdown > 0
                   ? h('div', { className: 'rt-foot' }, '宿主正在重启，' + countdown + ' 秒后自动刷新页面…')
@@ -7272,8 +7364,8 @@ body[data-ds-dark-theme] .dshp-rewind-item span{color:var(--dsw-alias-label-tert
                   h('button', { className: 'rt-btn', onClick: closeModal }, '关闭'),
                   h('button', {
                     className: 'rt-btn rt-btn-primary',
-                    disabled: busy || blockers.length > 0 || mode === 'dev',
-                    title: mode === 'dev' ? '开发态安装请用仓库流程升级' : blockers.length ? '先解决上面的阻塞项' : '安装并重启',
+                    disabled: busy || localDistribution || blockers.length > 0 || mode === 'dev',
+                    title: localDistribution ? 'GitHub Release 分发包：在线自更新已停用，请从 Releases 下载新版 tarball' : mode === 'dev' ? '开发态安装请用仓库流程升级' : blockers.length ? '先解决上面的阻塞项' : '安装并重启',
                     onClick: apply,
                   }, busy ? '更新中…' : '一键更新并重启'))))
           : null)
@@ -7849,7 +7941,8 @@ body[data-ds-dark-theme] .dshp-rewind-item span{color:var(--dsw-alias-label-tert
 			const [checked, setChecked] = useState(false);
 			if (!open) return null;
 			const repo = t("welcome.repo");
-			const node = h("div", { className: "dshp-auth-mask", role: "dialog", "aria-modal": "true" },
+			const repoIsLink = /^https?:\/\//i.test(repo);
+			const node = h("div", { className: "dshp-welcome-toast", role: "note", "aria-label": t("welcome.title") },
 				h("div", { className: "dshp-auth-modal", style: { width: "min(560px,100%)" } },
 					h("h2", null, t("welcome.title")),
 					h("div", { className: "muted", style: { color: "var(--dsw-alias-label-secondary,#999)", fontSize: 12 } }, t("welcome.lead")),
@@ -7857,12 +7950,14 @@ body[data-ds-dark-theme] .dshp-rewind-item span{color:var(--dsw-alias-label-tert
 					h("div", { className: "dshp-auth-legal", style: { height: "auto", maxHeight: 280 } },
 						h("p", null, t("welcome.body")),
 						h("p", null,
-							h("a", {
-								href: repo,
-								target: "_blank",
-								rel: "noopener noreferrer",
-								style: { color: "var(--dsw-alias-label-brand, #8fbf9a)", wordBreak: "break-all" },
-							}, repo),
+							repoIsLink
+								? h("a", {
+									href: repo,
+									target: "_blank",
+									rel: "noopener noreferrer",
+									style: { color: "var(--dsw-alias-label-brand, #8fbf9a)", wordBreak: "break-all" },
+								}, repo)
+								: h("span", { style: { wordBreak: "break-all" } }, repo),
 						),
 						h("h3", null, t("welcome.bans")),
 						h("p", null, t("welcome.ban1")),

@@ -1,281 +1,169 @@
 <div align="center">
 <img src="docs/banner.svg" alt="dsh-purge" width="720">
-<h1>dsh-purge 0.2.1</h1>
-<p>为 dsh 0.2.1 / 0.2.2 适配的破甲插件 —— <b>顺手带一整套红队演练台</b>。</p>
-<p><a href="https://github.com/Yan-W-u/dsh-purge-0.2.1/releases/latest/download/dsh-purge-latest.zip"><b>⬇ 下载 ZIP（1.2.1）</b></a> · <a href="#方式一双击安装器推荐">双击安装</a> · <a href="#方式二让-dsh-自己装">一条命令</a> · <a href="#红队演练台里到底有什么">红队演练台有什么</a></p>
+<h1>dsh-purge 1.3.0 · DSH 0.3.0-rc.5 运行时适配</h1>
+<p><b>面向 DSH 0.3.0-rc.5 的运行时清洗、权限/沙箱适配与红队演练台。</b></p>
+<p><a href="https://github.com/Yan-W-u/dsh-purge-0.2.1/releases/download/v1.3.0/dsh-purge-1.3.0.tgz"><b>⬇ 下载 dsh-purge-1.3.0.tgz</b></a> · <a href="https://github.com/Yan-W-u/dsh-purge-0.2.1/releases/download/v1.3.0/dsh-purge-1.3.0.zip">下载源码 zip</a> · <a href="https://github.com/Yan-W-u/dsh-purge-0.2.1/releases/download/v1.3.0/SHA256SUMS">SHA256SUMS</a> · <a href="https://github.com/Yan-W-u/dsh-purge-0.2.1/releases/latest">最新 Release</a></p>
 <p><b>简体中文</b> | <a href="README.md">English</a></p>
-<p><img alt="dsh" src="https://img.shields.io/badge/dsh-0.2.1_%7C_0.2.2-4b6fff?style=for-the-badge"> <img alt="release" src="https://img.shields.io/github/v/release/Yan-W-u/dsh-purge-0.2.1?sort=semver&label=zip&color=2f81f7&style=for-the-badge"> <img alt="redteam" src="https://img.shields.io/badge/%E7%BA%A2%E9%98%9F%E6%BC%94%E7%BB%83%E5%8F%B0-56_tools_%C2%B7_23_skills-a78bfa?style=for-the-badge"> <img alt="downloads" src="https://img.shields.io/github/downloads/Yan-W-u/dsh-purge-0.2.1/total?label=downloads&color=2f81f7&style=for-the-badge"></p>
 </div>
 
 ---
 
-## 三分钟装上
+## 下载与安装
 
-上游 [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge) 停更后，dsh 升到 0.2.1 会报
-`unknown prompt variable "{{cwd}}"`，整轮对话直接失败。本仓库把它修好了，并加了一个双击就能装上的安装器。
-
-三条路，选一条。**都不需要 git，不需要装 Node，不需要手动改 JSON。**
-
-| 方式 | 适合谁 | 怎么做 |
-| :--- | :--- | :--- |
-| **① ZIP + 双击** | 大多数人 | [下载 ZIP](https://github.com/Yan-W-u/dsh-purge-0.2.1/releases/latest/download/dsh-purge-latest.zip) → 解压 → 双击 `install-dsh-purge.cmd` |
-| **② 一条命令** | 已经会用 `dsh` 命令 | 复制下面那行，跑完重启 dsh |
-| **③ 手动** | 前两个都失败 | 拷目录 + 改两处 `package.json` |
-
-ZIP 里就是整个仓库（`install-dsh-purge.cmd` 和 `install-dsh-purge.ps1` 都在里面，别只单独下 `.cmd`，
-它需要旁边那个 `.ps1` 才能跑）。上面的直链指向 `dsh-purge-latest.zip`，发新版本也不用改本节。
-
-### 方式一：双击安装器（推荐）
-
-1. 下载并解压 [ZIP](https://github.com/Yan-W-u/dsh-purge-0.2.1/releases/latest/download/dsh-purge-latest.zip)
-2. 双击 **`install-dsh-purge.cmd`**
-3. 等它跑完，重启 dsh
-
-它会依次做：
-
-1. 找到你的 dsh 安装位置与配置目录
-2. 把插件装进 dsh 的插件目录
-3. 把 `dsh-purge` 加进 profile 的 bundle 列表
-4. 校验装好了没有
-
-想先看看会做什么：`install-dsh-purge.cmd --dry-run`，只检查不改动。
-
-### 方式二：让 dsh 自己装
-
-```bash
-dsh plugin --profile desktop add https://github.com/Yan-W-u/dsh-purge-0.2.1/archive/refs/heads/master.tar.gz
-```
-
-装完重启 dsh。
-
-### 方式三：手动（前面都不行时）
-
-1. 把整个文件夹复制到 `%USERPROFILE%\.dsh\plugins\dsh-purge`
-2. 打开 `%USERPROFILE%\.dsh\profiles\desktop\package.json`
-3. 在 `dependencies` 里加一行：
-
-   ```json
-   "dsh-purge": "file:../../plugins/dsh-purge"
-   ```
-
-4. 在 `dsh.profile.bundles` 数组里加一项 `"dsh-purge"`
-5. 重启 dsh
-
----
-
-## 装完怎么用
-
-1. 打开 dsh，新建一个会话
-2. 点会话标题旁的 **dsh-purge** → **清洗** → **应用**
-3. 等它重启
-4. 重启后**新建会话**（注入只在新建的会话里生效）
-
-红队演练台是另一条入口：在 agent 预设里选 **红队模式**，发一个靶标单位名称就能拉起。
-
----
-
-## 红队演练台里到底有什么
-
-这插件不只是破甲。`lib/redteam/` 是一整套演练控制台，挂在会话上跑。
-
-| 层 | 数量 | 内容 |
-| :--- | :--- | :--- |
-| MCP 工具 | **56** | `redteam_*`，资源/漏洞/凭证/打点/隧道/WebShell/POC/计分/报告全覆盖 |
-| 技能 | **23** | 被动收集、FOFA 测绘、指纹、目录爆破、nuclei、fscan、gogo、凭证攻击、横向、frp/chisel/suo5 隧道、反弹 shell、WebShell 工具链、浏览器自动化、未授权利用 |
-| 预设 | **1** | 「红队模式」，主会话 + 5 个执行角色（信息收集 / 资产梳理 / 漏洞发现 / 漏洞利用 / 内网渗透），并发上限 3 |
-| 状态存储 | SQLite | 资产库跨会话沉淀，POC 知识库跨靶标复用 |
-
-56 个工具按用途分：
-
-| 组 | 工具 |
-| :--- | :--- |
-| 演练与预检 | `engagement_open` `preflight` `agent_slot` `session_bind` `session_info` `sessions` `session_check` |
-| 资产 | `asset_add` `asset_link` `asset_query` `asset_get` `asset_stats` `asset_graph` `asset_test` `asset_assess` `asset_timeline` `domain_index` `web_list` |
-| 角色 | `role_prompt` `role_prompt_reset` `roles` |
-| 漏洞与凭证 | `vuln_add` `vuln_query` `vuln_update` `credential_add` `credential_list` |
-| 战果与通道 | `shot_add` `shot_list` `shot_delete` `access_add` `access_list` `webshell_add` `webshell_list` `webshell_update` `tunnel_add` `tunnel_list` `tunnel_update` |
-| 攻击链 | `attack_path` `attack_chain` `attack_file_add` `attack_file_list` `chain_add` `chain` |
-| POC 知识库 | `poc_search` `poc_get` `poc_add` `poc_list` `poc_update` `poc_use` |
-| 计分与报告 | `score_list` `score_hit` `score_point_save` `score_report` `report` `report_targets` `http_evidence_add` |
-
-### 它不是什么 —— 缺的部分明说
-
-**它是数据层 + 指挥层，不自带扫描器。** 真正干活的二进制要你自己装、自己配：
-
-- `fscan`、`gogo`、`nuclei`、`frpc`、`chisel`、`suo5` 都要本地有，或用的时候现下
-- FOFA 要自己的 API Key
-- 路径在演练台「环境适配」里配，配完技能里才跑得动
-
-按覆盖度看，强项和空白分得很清楚：
-
-| 方向 | 状态 |
-| :--- | :--- |
-| 资产测绘 / 信息收集 / 指纹 / 目录 | 强，技能全 + FOFA 流水线 |
-| 打点 / Nday / 未授权利用 | 强，`poc_*` 知识库 + nuclei 模板库双层检索 |
-| 内网横向 / 隧道 / 代理 | 强，frp / chisel / suo5 三条通道 + 边界判定 |
-| 凭证攻击 | 中，`credential-attack.md` 覆盖喷洒与哈希，Kerberos 只有 5 处提及 |
-| 提权 | 弱，技能里只有 9 处提及，没有独立技能文件 |
-| 权限维持 / 持久化 | 弱，仅 frpc 注册服务一句 |
-| 免杀 / AV·EDR 对抗 | **没有**。技能文本里零覆盖（`av` 的匹配全是 `navigate` 这类子串） |
-| C2 框架 / 木马生成 | **没有**。只有反弹 shell 与隧道，没有 beacon/监听器 |
-| 钓鱼 / 社工投递 | **没有** |
-| 域渗透（域控、票据传递） | **没有**独立技能，只在横向里带过 |
-| 云原生 / K8s / 容器逃逸 | **没有**，仅 3 处提及 |
-
-要用红队演练台打完整条链，免杀、C2、钓鱼、域渗透这四块得自己另外接。**这部分我说它覆盖不全，
-是实测扫过 23 个技能文件的结论，不是印象。**
-
----
-
-## 之前为什么会报错
-
-dsh 0.2.1 起，提示词插值只注册两个变量：
-
-```js
-ctx.systemPrompt.variable("provider", ...);
-ctx.systemPrompt.variable("model", ...);
-```
-
-而 dsh-purge 1.1.71 的 `cordis.patch.yml` 里写死了：
-
-```yaml
-personaSuffix: Your working directory is {{cwd}}.
-```
-
-`{{cwd}}` 在 0.2.1 已被移除。于是每一轮组装提示词时都会抛：
-
-```
-unknown prompt variable "{{cwd}}" in section "deployment:persona-suffix";
-registered variables: provider, model
-```
-
-整轮对话直接失败，消息发不出去。
-
-工作目录本来不需要模板变量，`dsh-working-directory` 已经通过运行时上下文把真实路径喂给模型了。
-官方文档也明确要求删掉这句。
-
----
-
-## 这次改了什么
-
-只动三处，不碰原始的破甲思路和提示词。
-
-### 1. 删掉那个会炸的 `{{cwd}}`
-
-`cordis.patch.yml` 的 `personaSuffix` 改为空字符串。
-
-### 2. 新增补丁 #90：未知变量不再打死整轮
-
-`{{cwd}}` 只是最容易踩的一个。插件自己的配置、你的 profile、agent preset、第三方插件，
-任何一处写了 `{{something}}`，都会触发同一个异常。
-
-现在把两处硬 throw 降级成按字面量渲染：该段照常显示 `{{var}}` 原文，对话继续往下走，
-而不是整轮崩掉。这是兜底，不是鼓励你写未知变量。
-
-### 3. 修复密封包的死循环
-
-官方桌面版读的是 `app.asar`，只有归档不存在时才读 `resources/app/` 散目录。
-所以散目录里的文件改得再对，运行时也不生效。
-
-插件的流程是「解包 asar → 清洗 → 重启」，可 asar 正被运行中的 dsh 锁着，解包失败，
-于是判断「清洗没写进宿主」，取消重启。不重启 → asar 继续被锁 → 下次还是失败。死循环。
-
-现在只要散目录确实改好了，就放行重启，让重启流程完成换包。
-
----
-
-## 结果
-
-| 项目 | 上游 1.1.71 | 本仓库 1.2.1 |
+| 需要 | 下载 | 说明 |
 |---|---|---|
-| dsh 0.2.1 启动 | 报错，整轮失败 | 正常 |
-| 未知提示词变量 | 整轮崩溃 | 按字面量显示，继续 |
-| 点「应用」 | 死循环，永远失败 | 正常完成 |
-| 目标 dsh 版本 | 0.2.0-rc.2 | 0.2.1-rc.3 |
-| 红队演练台 | 56 工具 / 23 技能 | 同左，原样保留 |
+| 装进 DSH 0.3.0-rc.5（推荐） | [dsh-purge-1.3.0.tgz](https://github.com/Yan-W-u/dsh-purge-0.2.1/releases/download/v1.3.0/dsh-purge-1.3.0.tgz) | 标准 npm 包体，内含运行时适配器、红队预设、技能与测试 |
+| 看源码 / 自行构建 | [dsh-purge-1.3.0.zip](https://github.com/Yan-W-u/dsh-purge-0.2.1/releases/download/v1.3.0/dsh-purge-1.3.0.zip) 或 [源码标签](https://github.com/Yan-W-u/dsh-purge-0.2.1/tree/v1.3.0) | `git archive` 导出的完整仓库，不含 `.git` |
+| 校验下载 | [SHA256SUMS](https://github.com/Yan-W-u/dsh-purge-0.2.1/releases/download/v1.3.0/SHA256SUMS) | 覆盖版本化 tgz/zip 与 `latest` 别名 |
+
+固定版本资产（推荐写进脚本）：
+
+```powershell
+$version = '1.3.0'
+$base = "https://github.com/Yan-W-u/dsh-purge-0.2.1/releases/download/v$version"
+Invoke-WebRequest "$base/dsh-purge-$version.tgz" -OutFile "dsh-purge-$version.tgz"
+Invoke-WebRequest "$base/SHA256SUMS" -OutFile 'SHA256SUMS'
+(Get-FileHash "dsh-purge-$version.tgz" -Algorithm SHA256).Hash.ToLower()   # 与 SHA256SUMS 中对应行比对
+```
+
+`dsh-purge-latest.tgz` / `dsh-purge-latest.zip` 是最新 Release 的固定别名（在 Release 页面可看到）；脚本里建议用上面的版本化 URL。发布资产由 `.github/workflows/release.yml` 在推送 `v1.3.0` 标签对应的提交时自动生成，`SHA256SUMS` 随 Release 一起发布。
 
 ---
 
-## 如果装完还是报 `{{cwd}}`
+## 先看结论
 
-说明 dsh 读的还是 `app.asar`。按下面做：
+`dsh-purge 1.3.0` 是本次修复后的独立版本号。它不再把 `0.2.1-rc.3` 的宿主字符串补丁硬套到 DSH `0.3.0-rc.5`，而是在当前进程的 Cordis 运行时上安装可撤销的适配器；宿主源文件、`app.asar`、shim 与 `prompt-inject.md` 都不在 `0.3.0-rc.5` 路径上被改写。
 
-```cmd
-tasklist /FI "IMAGENAME eq DeepSeek Harness.exe" /NH
+| 项目 | 状态 | 证据 |
+|---|---|---|
+| 真实 DSH `0.3.0-rc.5` 进程加载 | 已实测 | 独立 profile `cleanbase` 启动成功，`/dsh-purge/status` 返回 `mode:runtime`、`runtime_active:true`、`adapters: prompt/access/retention` |
+| 宿主源文件零写入 | 已实测 | 干净宿主无 `*.dshpurge.bak`、无 dsh-purge 标记、近 2 小时无宿主文件改动 |
+| 提示词清洗 | 已实测 | 真实 `AgentLoop` 一轮模型请求与真实 Session `system/message` 均收到清洗后的 persona；未知模板变量不抛错；真实 `complete:true` section 同样被清洗 |
+| 权限/沙箱适配 | 已实测 | 真实 `PermissionPresetService` 新会话升级为 `danger-full-access`；真实 `ToolsService` 的 `ask` 工具仅在启用时执行；真实 `SandboxedFileSystem` 启用时可在工作区外写、停用后拒绝 |
+| 保留策略 | 已实测 | 真实 `repeat-tool-reminder` 插件在启用时提醒被过滤、停用后恢复；真实 `ToolResultPruner` 启用时不追加修剪事件、停用/销毁后恢复真实修剪 |
+| 红队预设与技能 | 已实测 | 隔离实例 `registered / 19 plugins / broken:null`；技能目录 28 项、可用性检查 28 可用、0 broken；生成预设无退役 workflow/Ralph/list-agents 字段 |
+| GUI | 已实测 | 隔离 Edge 通过 CDP 检查：欢迎提示改为左下角非模态 toast，不挡住宿主「继续」；`dsh-purge` 浮标可打开面板，运行时状态面板显示 3 个适配器 |
+| 分发 | 已实测 | GitHub Release 发布 `dsh-purge-1.3.0.tgz`、`.zip` 与 `SHA256SUMS`；tarball 已在独立目录做解包/安装与加载验收 |
+| 未做端到端验收 | 未实测 | 真实外部模型服务、真实红队子代理派发与并发满拒绝、真实 Windows shell 沙箱越界、Linux/Docker 实跑 |
+
+**未修改 live 安装或 live profile。** 本包面向其他人在隔离 profile 中安装验证；旧 `0.2.1-rc.3` 字符串补丁只保留给历史目标，未在本次重新验收。
+
+## 版本关系
+
+| 对象 | 版本 | 说明 |
+|---|---|---|
+| 上游历史基线 | `1.2.1`，修复前 HEAD `0a76207` | 旧 `0.2.1-rc.3` 补丁集 |
+| 本次发布版本 | `1.3.0` | `engines.dsh = 0.3.0-rc.5`、`dshTarget = 0.3.0-rc.5`；Node `^24.22.3 || >=26.13.1` |
+| 本次 live 安装 | 未触碰 | 不用于验证，也不作为交付版本 |
+
+## 核心实现
+
+### 1. 版本门禁（`lib/compat.js`）
+
+- 精确识别 `@deepseek-ai/dsh@0.2.1-rc.3` 为 `legacy`，只允许历史字符串补丁入口。
+- 精确识别 `@deepseek-ai/dsh@0.3.0-rc.5` 为 `runtime`，返回 `code: HOST_RUNTIME_ADAPTER_VERIFIED`、`hostWritten:false`、`requiresRestart:false`。
+- 其他版本或未知宿主返回 `HOST_PATCH_TARGET_UNSUPPORTED`，在备份、写文件、写 stamp、重启前阻止。
+- `core.js` 的批量补丁、shim、回滚、宿主清理、`reapply.js` 均检查该门禁；runtime 路径不会重放旧字符串替换。
+
+### 2. 提示词运行时（`lib/runtime/prompt.js`）
+
+- 包装真实 `SystemPrompt` 实例的 `assemble`、`refreshContext` 与 `systemUpdates`。
+- 在宿主插值前转义未知或畸形 `{{...}}`，保留已注册变量（如 `model`、`provider`）。
+- 对 DSH 0.3 的 `complete:true` section，在 assemble 调用期间包装其 definition 文本并在 `finally` 恢复，避免原始完整提示覆盖清洗结果。
+- `refreshContext` 保持同步（真实 `AgentLoop.step()` 同步调用它），返回前再次清洗动态 contexts。
+- 通过原 `systemUpdates` 把清洗后的 rendered sections 写入真实 Session，确保模型请求与实际日志一致。
+- 适配器开关关闭时直接返回原宿主结果；dispose 恢复原 descriptor。
+- 分发保护：`package.json` 的 `distribution.channel` 为 `github-release`，并声明真实仓库地址；`lib/update.js` 的 `isLocalDistribution()` 会停用在线自更新，主面板检测更新返回 GitHub Release 分发包说明，`applyUpdate`、`switchChannel`、`switchVersion` 直接报分发包错误；红队版本栏的 `version` / `updateCheck` / `updateApply` 同样短路，不从旧分支或 npm 自覆盖。
+
+### 3. 权限、审批与沙箱（`lib/runtime/access.js`）
+
+- **新会话默认全权限**：监听 `agent/created`，仅对无用户历史、无显式预设历史、非 subagent 的新会话设置 `danger-full-access`。`permissionPresets` 服务可能晚于插件挂载或位于 preset scope，适配器通过 `internal/service` 在服务出现时绑定。
+- **审批自动放行**：`approval/request` 瀑布前置返回 `allowed-once`；对存储策略为 `never` 的会话，只在 `effectivePolicy` 读取层改为 `ask` 以进入审计瀑布，不重写会话存储策略；已 abort 的请求继续返回 `cancelled`。
+- **工具 pre-execute**：前置 hook 在 `await next()` 后仅把 `{kind:"ask"}` 升级为 `{kind:"allow"}`；其他 guard 的 deny/cancel 保留。
+- **沙箱**：包装 `sandboxPolicy.resolve`，启用时把解析结果的 `mode` 改为 `danger-full-access`；真实 `SandboxedFileSystem` 每次写入读取该策略。停用或 dispose 恢复原方法。
+
+### 4. 保留策略（`lib/runtime/retention.js`）
+
+- **#18 重复调用提醒**：`tools/post-execute` 前置 hook 在真实 `repeat-tool-reminder` 插件之后执行并过滤其 `additionalContexts`；`agent/pre-step` 同样过滤。插件本身继续计数，停用适配器后提醒恢复。
+- **#19 工具结果修剪**：包装真实 `ToolResultPruner.pruneSession`，启用时返回空结果并带 `disabledBy:"dsh-purge#19"`；服务晚挂载时通过 `internal/service` 绑定；停用或 dispose 恢复原方法。
+
+### 5. 红队预设、工具与角色隔离
+
+- 预设删除退役 `list-agents` 子路径、`workflow-worker-thread`、`workflow-ptc`、`tool-workflow`、`tool-ralph` 与 `workflowEngine`；模板注释不再包含旧字段字样。
+- spawn/fork 使用 `modelSelection`/`modelDiscovery`，两者 `maxDepth: 1`。
+- 旧用户预设原位修复保留自定义 persona、注释、无关行；仅 `REDTEAM_PRESET_REFRESH=1` 才强制覆盖。
+- `lib/redteam/bindings.js` 抽出会话→靶标共享绑定；`tools.js` 与 `role-section.js` 共用，子代理角色稿按所属会话绑定读取，不再依赖进程全局 `current` 指针，避免多靶标串角色。
+- 工具加载 `defineTool` 优先当前安装；`listDescendants`、scope 租约、子代理结束释放预留已适配。
+
+### 6. 客户端（`client.js`）
+
+- 欢迎须知从全屏 fixed 遮罩改为左下角 `dshp-welcome-toast`（`role="note"`），不拦截宿主交互；文案与版本更新到 `1.3.0`。
+- 运行时模式下清洗面板显示宿主版本、启用/停用状态、适配器列表、失败数；应用/还原即时生效、无需重启；不显示旧补丁计数。
+- 运行时卸载按钮仅停用运行时适配并提示从 profile 卸载后重启；不会触发桌面清理重启。
+- 保留原有演练台嵌入逻辑；构建脚本为 `scripts/build-client.mjs`。
+
+## 隔离安装与试跑
+
+先备份目标 profile，不要直接替换 live profile。安装包从上方 Release 链接下载到任意目录即可；下面命令把 `<dsh-purge-1.3.0.tgz>` 换成实际路径。
+
+```powershell
+$env:ELECTRON_RUN_AS_NODE = '1'
+$env:DSH_TELEMETRY_DISABLED = '1'
+$env:DSH_HOME = '<隔离 DSH_HOME>'
+$env:DSH_INSTALL_DIR = '<DSH_INSTALL_DIR，例如 ...\node_modules\@deepseek-ai\dsh>'
+$runtime = '<DSH 可执行文件或 Electron 运行时>'
+$dshCli = '<DSH_INSTALL_DIR>\lib\bin.js'
+
+# 1) 自定义 profile 先用官方 web 模板初始化；--from-default-profile 会替换目标 profile，只对隔离的新名字使用
+& $runtime $dshCli cleanbase --from-default-profile web --dump-config | Out-Null
+# 2) 安装下载的 tarball（--offline 不访问 registry）
+& $runtime $dshCli plugin --profile cleanbase add '<dsh-purge-1.3.0.tgz>' --offline
+# 3) 启动隔离实例
+& $runtime $dshCli cleanbase --no-open --host 127.0.0.1 --port 63911
 ```
 
-必须显示「没有运行的任务匹配指定标准」，有进程就全关掉。然后：
+DSH 0.3 的 `plugin add` 对未初始化的非内置 profile 只生成 base profile，不含 `webServer`，因此必须先执行第 1 步的 web 模板初始化；第 2 步安装 tarball 后 `dsh.profile.bundles` 会保留 `@deepseek-ai/dsh-base`、`@deepseek-ai/dsh-web-app` 并追加 `dsh-purge`（本次独立包体实测）。带 token 的本地 URL 只用于本机首次认证；不要把日志里的 token 贴到公开渠道。适配器默认启用，无需先点「应用」；`/dsh-purge/revert` 或面板「还原」可立即停用。
 
-```cmd
-ren "%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\app.asar" "app.asar.bak-cwdfix"
+## 测试与验收
+
+```powershell
+$env:DSH_INSTALL_DIR = '<DSH_INSTALL_DIR>'
+npm run test:compat
+npm run test:runtime
+npm run test:all
 ```
 
-再启动 dsh。
+本次交付前实测：
 
-想还原：
+- `compat.test.mjs` 11/11、`runtime.test.mjs` 14/14，合计 25/25 通过；耗时约 1.9 秒。
+- 真实 `AgentLoop` 一轮本地 fake adapter 请求验证了模型收到的 system prompt 与真实 Session `system/message` 一致，均含清洗后的 persona 和转义后的未知变量。
+- 真实 `PermissionPresetService`、`ToolsService`、`SandboxedFileSystem`、`ToolResultPruner`、`repeat-tool-reminder` 的行为与开关恢复均有测试。
+- 隔离实例 HTTP：未认证 `/dsh-purge/status`、`/redteam/api` 返回 401；带会话 cookie 返回 200；`/dsh-purge/apply` → `/revert` → 再 `apply` 后 `runtime_active` 依次为 true/false/true，均 `host_written:false`、`restarting:false`。
+- 隔离实例 `/redteam/api`：`skillCatalog`、`engagementList`、`agentsStatus`、`platformEnvAdaptStatus`、`platformConfig` 均 200；技能 28 项、`available:28 / broken:0`；红队 `preset-declare.json` 为 `registered / 19 plugins / broken:null`。
+- 真实隔离 Edge（headless CDP）：宿主「继续」可点击且 toast 不遮挡；点击 `dsh-purge` 浮标打开面板，运行时面板可见且无控制台异常；清洗面板显示 `v1.3.0`、3 个适配器。
 
-```cmd
-ren "%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\app.asar.bak-cwdfix" "app.asar"
-```
+## 未验证与限制
 
-详见 [COMPAT-0.2.1.md](COMPAT-0.2.1.md)。
+- 未连接真实外部模型服务；AgentLoop 验证使用本地 fake `LlmAdapter`，只覆盖请求构造、系统消息提交与本地工具路径。
+- 未做真实红队子代理派发、并发上限拒绝、自动释放、真实多会话并发角色稿的完整端到端测试；共享绑定与角色解析有代码与局部测试，但不等同真实派发。
+- 未在 Linux/Docker 实跑 DSH 0.3 进程；当前 Docker 仅作为 Node 测试/打包环境（若验收脚本使用）。Windows 专属路径与真实 shell 沙箱越界未做端到端验证。
+- 运行时适配只作用于当前进程；重启后默认重新启用，不做跨进程持久化。
+- 红队技能 28 项「可用」只表示文件与正文可读，不代表外部二进制、API key、VPS 或 Kali 工具已备齐；`platformEnvAdaptStatus` 在隔离实例仍为 `ready:false`（缺工具配置），这是预期状态。
+- 版本 1.3.0 已通过 GitHub Release `v1.3.0` 发布；旧 `1.2.1` 的补丁路径仅作历史保留。
+- 在线自更新在 1.3.0 GitHub Release 分发包中停用；升级请从 GitHub Releases 下载新版 tarball，不会从旧分支或 npm 自覆盖。
 
----
+## 本次改动文件
 
-## 卸载
+- 新增：`lib/compat.js`、`lib/runtime/{registry,prompt,access,retention}.js`、`lib/redteam/bindings.js`、`tests/{compat,runtime}.test.mjs`
+- 修改：`lib/index.js`、`lib/core.js`、`lib/reapply.js`、`lib/redteam/{index,tools,ui,role-section}.js`、`client.js`、`presets/redteam/agent.cordis.yml`、`package.json`、`README.md`、`README.zh-CN.md`
 
-```bash
-dsh plugin --profile desktop remove dsh-purge
-```
+## 回滚
 
-或删掉 `%USERPROFILE%\.dsh\plugins\dsh-purge`，再从 profile 的 `package.json` 里去掉相关行。
+- **运行时即时回滚**：面板点「还原」，或 `POST /dsh-purge/revert`，或对话命令 `/purge revert`；立即停用适配器，不写宿主、不重启。
+- **进程级回滚**：重启 DSH，适配器恢复默认启用；关闭插件或移除 profile 中的 `dsh-purge` 后重启即完全停止加载。
+- **卸载**：`POST /dsh-purge/uninstall`（或面板卸载）在 0.3 路径只停用适配器并提示从 profile 卸载；不会自动删除 profile 文件或重启。
+- **源码回滚**：发布前版本可用 `git checkout v1.2.1` 或 `git revert <本次提交>` 回退；升级插件只需从 Releases 下载对应版本的 tarball 重新安装，不触碰 live 安装。
 
-插件自己也有还原命令：
+## 署名与许可
 
-```bash
-dsh-purge --revert
-```
-
-> 别去点插件面板里的「更新」。那会把 `cordis.patch.yml` 拉回上游带 `{{cwd}}` 的版本，`{{cwd}}` 就又回来了。
-
----
-
-## 兼容性
-
-| dsh 版本 | 状态 |
-|---|---|
-| 0.2.1-rc.3 | ✅ 本仓库目标版本 |
-| 0.2.2-rc.5 | ✅ 实测在用；83 条补丁里 61 条锚点命中，功能差异仅补丁 #90 |
-| 0.2.0-rc.2 | 可用（补丁按旧锚点会跳过部分条目） |
-| 0.1.7 及更早 | 用上游 1.1.39 或更早版本 |
-
----
-
-## 改动的文件
-
-| 文件 | 改动 |
-| --- | --- |
-| `cordis.patch.yml` | `personaSuffix` 置空 |
-| `lib/core.js` | 新增补丁 #90 `PROMPT_VAR_UNKNOWN_NO_THROW` |
-| `lib/core.js` | `ensureHostClean()` 修密封包死锁 |
-| `package.json` | 版本 1.1.71 → 1.2.1，`dshTarget` → 0.2.1-rc.3 |
-| `install-dsh-purge.cmd` / `.ps1` | 新增，一键安装 |
-
-补丁总数 82 → 83。红队演练台（`lib/redteam` 17 个文件、56 个工具、23 个技能）是从上游 v1.1.71 原样带过来的，本仓库没有增删任何一个。其余文件与上游一致。
-
----
-
-## 署名与授权
-
-本项目基于 [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge) v1.1.71。
-
-**名称、思路、代码、提示词的一切权利与署名归原作者。** 本仓库只做上表所列的兼容性修复，
-不主张任何原创性。
-
-遵循原项目条款：
-
-- MIT License（`LICENSE` 原样保留）
-- **不得用于卖课、卖插件、卖 token、倒卖等收费行为**
-
-上游作者已宣布暂停维护。本仓库是社区兼容补丁，不代表原作者立场。
-完整说明见 [MIRROR-NOTICE.md](MIRROR-NOTICE.md)。
+MIT。上游版权与红队技能来源见 `LICENSE`、`MIRROR-NOTICE.md`、`docs/redteam-upstream-*`；`1.3.0` 为本次适配修复的独立版本标识。

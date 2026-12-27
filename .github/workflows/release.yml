@@ -1,9 +1,7 @@
 name: Release
 
-# Runs on every push to master for THIS repo only.
-# The upstream guard used to be hardcoded to YuJunZhiXue/dsh-purge, which made
-# every run here a no-op skip. It now compares against the repository the
-# workflow actually lives in, so forks get their own releases.
+# Runs on every push to master for THIS repo only. The upstream guard compares
+# against the repository the workflow actually lives in, so forks release too.
 on:
   push:
     branches:
@@ -19,7 +17,6 @@ concurrency:
 
 jobs:
   release:
-    # Skip only when this file is running inside the upstream project itself.
     if: github.repository != 'YuJunZhiXue/dsh-purge'
     runs-on: ubuntu-latest
     steps:
@@ -29,41 +26,47 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          # 插件用 node:sqlite（DatabaseSync），而 FTS5 是编译期选项：
-          # Node 22.14 的 node:sqlite 没有 FTS5，22.23 才有。这里原来写 20，
-          # node:sqlite 根本不存在，语法检查一过就等到运行时炸。
+          # The plugin uses node:sqlite (DatabaseSync); 24.x is the supported floor.
           node-version: 24
 
       - name: Syntax-check plugin entry
-        # `node --check` only parses; it never executes, so no dependencies are
-        # needed. The previous `import './lib/index.js'` smoke test was removed:
-        # importing the plugin opens handles and leaves timers armed, so the
-        # process never exits and the job hangs until the runner timeout.
         run: |
           set -euo pipefail
-          for f in $(git ls-files 'lib/*.js' 'bin/*.js'); do
+          for f in $(git ls-files 'lib/*.js' 'lib/runtime/*.js' 'lib/redteam/*.js' 'bin/*.js' 'tests/*.mjs'); do
             node --check "$f"
           done
-          echo "syntax OK for $(git ls-files 'lib/*.js' 'bin/*.js' | wc -l) files"
+          echo "syntax OK for $(git ls-files 'lib/*.js' 'lib/runtime/*.js' 'lib/redteam/*.js' 'bin/*.js' 'tests/*.mjs' | wc -l) files"
 
-      - name: Confirm the 0.2.1 fixes are present
-        # A release that silently lost these would be worse than no release.
-        # The {{cwd}} test only looks at live personaSuffix lines: the file
-        # mentions the variable in a comment explaining why it was removed,
-        # and a plain grep would fail on that comment.
+      - name: Confirm the 0.3.0-rc.5 compatibility markers are present
         run: |
           set -euo pipefail
-          grep -q 'personaSuffix: ""' cordis.patch.yml \
-            || { echo "cordis.patch.yml lost the empty personaSuffix (0.2.1 fix)"; exit 1; }
+          grep -q "0.3.0-rc.5" lib/compat.js || { echo "lib/compat.js lost the 0.3.0-rc.5 target"; exit 1; }
+          grep -q "HOST_RUNTIME_ADAPTER_VERIFIED" lib/compat.js || { echo "lib/compat.js lost the runtime marker"; exit 1; }
+          test -f lib/runtime/prompt.js || { echo "lib/runtime/prompt.js missing"; exit 1; }
+          test -f lib/runtime/access.js || { echo "lib/runtime/access.js missing"; exit 1; }
+          test -f lib/runtime/retention.js || { echo "lib/runtime/retention.js missing"; exit 1; }
+          grep -q 'personaSuffix: ""' cordis.patch.yml || { echo "cordis.patch.yml lost the empty personaSuffix"; exit 1; }
           if grep -Eq '^[[:space:]]*personaSuffix:.*\{\{cwd\}\}' cordis.patch.yml; then
             echo "cordis.patch.yml still sets personaSuffix with {{cwd}}"
             exit 1
           fi
-          grep -q 'dsh-purge-90' lib/core.js \
-            || { echo "lib/core.js lost patch #90"; exit 1; }
-          grep -q 'sealedPendingSwap' lib/core.js \
-            || { echo "lib/core.js lost the sealed-package deadlock fix"; exit 1; }
-          echo "0.2.1 compatibility markers present"
+          grep -q 'dsh-purge-90' lib/core.js || { echo "lib/core.js lost patch #90"; exit 1; }
+          echo "0.3.0-rc.5 compatibility markers present"
+
+      - name: Build release assets
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          tag="v${version}"
+          npm pack --ignore-scripts
+          tgz="dsh-purge-${version}.tgz"
+          test -s "$tgz"
+          git archive --format=zip --prefix="dsh-purge-${version}/" --output="dsh-purge-${version}.zip" HEAD
+          test -s "dsh-purge-${version}.zip"
+          cp "$tgz" dsh-purge-latest.tgz
+          cp "dsh-purge-${version}.zip" dsh-purge-latest.zip
+          sha256sum "$tgz" "dsh-purge-${version}.zip" dsh-purge-latest.tgz dsh-purge-latest.zip > SHA256SUMS
+          cat SHA256SUMS
 
       - name: Publish GitHub Release
         env:
@@ -72,39 +75,21 @@ jobs:
           set -euo pipefail
           version="$(node -p "require('./package.json').version")"
           tag="v${version}"
-
           if gh release view "$tag" >/dev/null 2>&1; then
-            echo "already published: $tag"
+            echo "release already exists: $tag; refreshing assets"
+            gh release upload "$tag" "dsh-purge-${version}.tgz" "dsh-purge-${version}.zip" dsh-purge-latest.tgz dsh-purge-latest.zip SHA256SUMS --clobber
+            echo "updated https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}"
             exit 0
           fi
-
           first="$(head -n 1 release-notes.md | tr -d '\r')"
           if [ "$first" != "# ${version}" ]; then
             echo "release-notes.md 第一行必须是 # ${version}，现在是: ${first}"
             exit 1
           fi
-
-          zip="dsh-purge-${version}.zip"
-          if git rev-parse -q --verify "refs/tags/${tag}^{}" >/dev/null; then
-            commit="$(git rev-parse "refs/tags/${tag}^{}")"
-            git archive --format=zip --prefix="dsh-purge-${version}/" --output="$zip" "$commit"
-            gh release create "$tag" --title "$tag" --notes-file release-notes.md
-          else
-            git archive --format=zip --prefix="dsh-purge-${version}/" --output="$zip" HEAD
-            args=(release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes-file release-notes.md)
-            case "$version" in
-              *beta*|*alpha*|*rc*) args+=(--prerelease) ;;
-            esac
-            gh "${args[@]}"
-          fi
-
-          test -s "$zip"
-          # Two assets: the versioned archive (what the release notes name) and
-          # an evergreen alias under the *next* tag, so
-          #   /releases/download/<tag>/dsh-purge-latest.zip
-          # keeps working without editing the README on every bump. The alias is
-          # attached to the tag being published, so readers must reach it via the
-          # latest release URL, not a hardcoded tag.
-          cp "$zip" dsh-purge-latest.zip
-          gh release upload "$tag" "$zip" dsh-purge-latest.zip --clobber
+          args=(release create "$tag" --target "$GITHUB_SHA" --title "dsh-purge ${version}" --notes-file release-notes.md)
+          case "$version" in
+            *beta*|*alpha*|*rc*) args+=(--prerelease) ;;
+          esac
+          gh "${args[@]}"
+          gh release upload "$tag" "dsh-purge-${version}.tgz" "dsh-purge-${version}.zip" dsh-purge-latest.tgz dsh-purge-latest.zip SHA256SUMS --clobber
           echo "published https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}"

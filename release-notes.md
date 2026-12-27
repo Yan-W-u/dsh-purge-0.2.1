@@ -1,3 +1,31 @@
+# 1.3.0
+
+## 中文
+
+- 版本 **1.3.0**：面向 DSH `0.3.0-rc.5` 的运行时适配版本；发布资产为 `dsh-purge-1.3.0.tgz`、`dsh-purge-1.3.0.zip`、`dsh-purge-latest.tgz`、`dsh-purge-latest.zip` 与 `SHA256SUMS`。
+- 不再重放 `0.2.1-rc.3` 宿主字符串补丁；`lib/runtime/{prompt,access,retention}.js` 在 Cordis 运行时安装可撤销适配器，不写宿主源文件、`app.asar`、shim 或 `prompt-inject.md`，无需重启。
+- 提示词清洗：包装真实 `SystemPrompt` 的 `assemble` / `refreshContext` / `systemUpdates`，转义未知或畸形模板变量，清洗 `complete:true` section，并同步真实 Session 的 `system/message`。
+- 权限与沙箱：真实 `PermissionPresetService` 新会话默认 `danger-full-access`；真实 `ToolsService` 自动放行 `ask` 工具；真实 `SandboxedFileSystem` 启用时可写工作区外、停用后拒绝。
+- 保留策略：真实 `repeat-tool-reminder` 启用时过滤提醒、停用恢复；真实 `ToolResultPruner` 启用时不追加修剪事件、销毁后恢复真实修剪。
+- 红队：预设移除退役 workflow/Ralph/list-agents 字段，spawn/fork 使用 `maxDepth: 1`；新增 `lib/redteam/bindings.js` 共享会话绑定，子代理角色稿按会话读取。
+- 客户端：欢迎须知改为左下角非模态 toast；运行时面板显示适配器状态，应用/还原即时生效且无需重启；卸载只停用适配器。
+- 分发保护：`distribution.channel` 为 `github-release`；主面板与红队版本栏的在线检查/自更新短路为分发包说明，不会从旧分支或 npm 自覆盖。
+- 测试：`npm run test:all` 25/25 通过；真实 `AgentLoop`、真实服务、独立 tarball 安装验收通过。未实测项见 README。
+- 安装：自定义 profile 先用 `--from-default-profile web` 初始化，再 `dsh plugin --profile <name> add <tarball> --offline`；详见 README。
+
+## English
+
+- **1.3.0**: runtime-adapter build for DSH `0.3.0-rc.5`; release assets are `dsh-purge-1.3.0.tgz`, `dsh-purge-1.3.0.zip`, `dsh-purge-latest.tgz`, `dsh-purge-latest.zip` and `SHA256SUMS`.
+- No longer replays the `0.2.1-rc.3` host string patches; `lib/runtime/{prompt,access,retention}.js` install reversible Cordis runtime adapters without rewriting host source, `app.asar`, shims or `prompt-inject.md`, and without a restart.
+- Prompt cleaning wraps the real `SystemPrompt` `assemble` / `refreshContext` / `systemUpdates`, escapes unknown or malformed template variables, cleans `complete:true` sections and keeps the real Session `system/message` in sync.
+- Access and sandbox: real `PermissionPresetService` fresh sessions default to `danger-full-access`; real `ToolsService` auto-allows `ask` tools; real `SandboxedFileSystem` writes outside the workspace while enabled and rejects after disable.
+- Retention: real `repeat-tool-reminder` notices are filtered while enabled and return after disable; real `ToolResultPruner` appends no prune events while enabled and resumes real pruning after dispose.
+- Red-team: the preset drops retired workflow/Ralph/list-agents fields and uses `maxDepth: 1` for spawn/fork; `lib/redteam/bindings.js` shares session bindings so subagent role prompts resolve per session.
+- Client: the welcome notice is a non-modal bottom-left toast; the runtime panel shows adapter state, Apply/Revert is immediate without restart, and Uninstall only disables adapters.
+- Distribution guard: `distribution.channel` is `github-release`; main-panel and red-team online checks/self-update short-circuit with a release-package notice and never self-overwrite from the old branch or npm.
+- Tests: `npm run test:all` 25/25 pass; real `AgentLoop`, real services and independent tarball install acceptance pass. Unverified areas are listed in README.
+- Install: initialize a custom profile with `--from-default-profile web`, then `dsh plugin --profile <name> add <tarball> --offline`; see README.
+
 # 1.2.1
 
 ## 中文
